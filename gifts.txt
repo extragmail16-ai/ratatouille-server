@@ -1,0 +1,18 @@
+# GIFTS: one per line. Change this file on GitHub and press Commit.
+#
+#   PLAYERID item
+#   PLAYERID money amount
+#
+# A player ID is the 7 digits a player sees on the TV under Privacy.
+# Special items: youtuber  tiktok  camera  moderator  owner
+#   (they stay only while the line is here, so delete the line to take one back)
+# Any shop item works too, by its name: top hat, frying pan, gold bundle...
+#   (those are theirs forever)
+# Money is given once per line. Want to give the same amount again? Add the line again.
+#
+# Examples (the # in front switches them off):
+# 1234567 owner
+# 1234567 youtuber
+# 1234567 money 5000
+# 1234567 top hat
+
