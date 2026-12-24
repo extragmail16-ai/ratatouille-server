@@ -6,7 +6,7 @@ const { WebSocketServer } = require('ws');
 const { Room, rooms, findPublic } = require('./room');
 const profiles = require('./profiles');
 const filter = require('./filter'), relay = require('./relay');
-const PORT = process.env.PORT || 10000, VERSION = 1;
+const PORT = process.env.PORT || 10000, VERSION = 2;
 
 const web = http.createServer((q, r) => {
   const players = [...rooms.values()].reduce((n, x) => n + x.players.size, 0);
@@ -35,8 +35,8 @@ const say = {
     if (old) { old.send({ t: 'error', why: 'YOU JOINED FROM SOMEWHERE ELSE' }); if (old.room) old.room.leave(old); old.ws.close(); }
     online.set(p.profile.id, p);
     p.send({ t: 'welcome', you: p.profile.id });
-    const { pid, fresh } = p.profile.extra;
-    p.saved({ bonus: profiles.login(p.profile), player_id: pid, gifts: fresh });      // the ID goes to its owner and nobody else
+    const { pid, fresh, staff } = p.profile.extra;
+    p.saved({ bonus: profiles.login(p.profile), player_id: pid, gifts: fresh, staff });      // the ID goes to its owner and nobody else
     if (Array.isArray(m.friends)) say.friends(p, { ids: m.friends });
     if (m.code) say.join(p, m); else if (m.code !== null) say.public(p);
   },
@@ -72,7 +72,7 @@ const say = {
   },
   ping(p, m) { p.send({ t: 'pong', at: m.at }); },
 };
-for (const k of ['gate', 'bite', 'vote', 'touch', 'hit', 'act']) say[k] = (p, m) => p.room && p.room[k](p, m);
+for (const k of ['gate', 'bite', 'vote', 'touch', 'hit', 'grab', 'whack', 'take_hammer', 'office_door']) say[k] = (p, m) => p.room && p.room[k](p, m);
 
 wss.on('connection', (ws, req) => {
   if (!req.url.startsWith('/ratatouille')) return relay.admit(ws);

@@ -14,7 +14,7 @@ function read(text) {
     const line = raw.replace(/#.*/, '').trim().toLowerCase().replace(/\s+/g, ' '); if (!line) continue;
     const [id, ...rest] = line.split(' '), what = rest.join(' ');
     if (!/^\d{7}$/.test(id)) { problems.push(`"${line}": a player ID is 7 digits`); continue; }
-    const g = list.get(id) || { items: [], money: [] };
+    const g = list.get(id) || { items: [], money: [], staff: '' };
     if (MONEY.includes(rest[0])) {
       const n = Number((rest[1] || '').replace(/,/g, ''));
       if (!Number.isInteger(n) || n <= 0) { problems.push(`"${line}": how much?`); continue; }
@@ -23,6 +23,7 @@ function read(text) {
     } else {
       const got = SHORT[what] || (NAMES[plain(what)] && [NAMES[plain(what)]]);
       if (!got) { problems.push(`"${line}": no item called that`); continue; }
+      if (what === 'owner') g.staff = 'owner'; else if ((what === 'moderator' || what === 'mod') && !g.staff) g.staff = 'mod';      // who may open the office
       for (const i of got.flatMap(i => [i, ...(ITEMS[i].gives || [])])) if (!g.items.includes(i)) g.items.push(i);
     }
     list.set(id, g);
@@ -32,4 +33,4 @@ function read(text) {
 let now = { list: new Map(), problems: [] };
 try { now = read(fs.readFileSync(process.env.GIFTS_FILE || path.join(__dirname, 'gifts.txt'), 'utf8') + '\n' + (process.env.GIFTS || '')); } catch (e) { console.warn('gifts.txt could not be read:', e.message); }
 console.log(`gifts.txt: ${now.list.size} players`); for (const p of now.problems) console.warn('gifts.txt problem, line skipped:', p);
-module.exports = { read, for: pid => now.list.get(pid) || { items: [], money: [] } };
+module.exports = { read, for: pid => now.list.get(pid) || { items: [], money: [], staff: '' } };

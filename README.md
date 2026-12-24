@@ -1,6 +1,6 @@
 # Ratatouille server
 
-Runs rooms, votes, the three game modes, bottle caps, cosmetics, cheese bites and gates for the game.
+Runs rooms, votes, four maps, six game modes, the owner's office, bottle caps, cosmetics, cheese bites and gates for the game.
 
 It also keeps the older relay running for games made before it: they use the plain address,
 Ratatouille uses the address plus `/ratatouille`. Neither notices the other.
@@ -26,6 +26,12 @@ The number is the player's own 7 digit ID, from the TV under Privacy. Special it
 camera, moderator, owner. Any shop item works too, by its name. Lines with mistakes are skipped and
 explained in the server's log. Keep this repository private so nobody can read other players' IDs.
 IDs depend on `SAVE_SECRET` too: changing it gives everybody a new one.
+
+## The owner's office
+
+The `owner` line in `gifts.txt` also makes that player the owner: they can open the office door and use the
+KICK hammer. `moderator` can open the door, and nothing more. The server checks every one of these itself,
+so a changed copy of the game can't use them. Kicks are written in the server's log.
 
 ## Good to know
 

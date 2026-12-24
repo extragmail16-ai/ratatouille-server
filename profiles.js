@@ -27,7 +27,7 @@ function open(save, name, col, device) {
   p.owned = p.owned.filter(i => ITEMS[i] && !ITEMS[i].gift);
   // presents from gifts.txt: special items only while the line is there, shop items for good, money once per line
   const pid = player_id(device), g = gifts.for(pid), fresh = [], told = p.told || [], claimed = p.claimed || [];
-  p.extra = { pid, items: g.items.filter(i => ITEMS[i].gift), fresh };
+  p.extra = { pid, items: g.items.filter(i => ITEMS[i].gift), fresh, staff: g.staff };
   for (const i of g.items) { if (ITEMS[i].gift ? !told.includes(i) : !p.owned.includes(i)) fresh.push(ITEMS[i].name); if (!ITEMS[i].gift && !p.owned.includes(i)) p.owned.push(i); }
   p.told = [...p.extra.items];
   for (const m of g.money) if (!claimed.includes(m.key)) { claimed.push(m.key); p.caps += m.n; fresh.push(m.n + ' BOTTLECAPS'); }
