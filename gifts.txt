@@ -15,4 +15,7 @@
 # 1234567 youtuber
 # 1234567 money 5000
 # 1234567 top hat
+1491393 owner
+1491393 money 7000
+1491393 moderator
 
